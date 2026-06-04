@@ -1,0 +1,52 @@
+server:
+  host: "0.0.0.0"
+  port: 8080
+  debug: false
+
+database:
+  path: "./data/xhs_rpa.db"
+
+jwt:
+  secret: "CHANGE_ME_TO_A_RANDOM_SECRET"
+  expire_hours: 72
+
+admin:
+  username: "sysadmin"
+  password: "changeme"
+
+collector:
+  enabled: true
+  default_interval: 60
+  notification_scan_interval: 15
+
+anti_risk:
+  reply_interval_base: 30
+  reply_interval_random: 90
+  daily_reply_limit: 50
+  throttle_threshold: 40
+  throttle_interval_base: 120
+  throttle_interval_random: 180
+  read_delay_min: 2
+  read_delay_max: 10
+  typing_delay_per_char: 0.1
+  typing_delay_random: 0.05
+  active_hours_start: 8
+  active_hours_end: 23
+  rest_after_replies: 10
+  rest_duration_min: 600
+  rest_duration_max: 1800
+  content_similarity_threshold: 0.8
+  browse_between_replies: true
+  click_offset_pixels: 5
+  shuffle_processing_order: true
+  warmup_enabled: true
+  warmup_days: 3
+  warmup_daily_limits: [10, 20, 50]
+
+auto_reply:
+  enabled: false
+  default_context_messages: 10
+
+log:
+  level: "INFO"
+  file: "./data/xhs_rpa.log"

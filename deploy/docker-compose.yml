@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  xhs-rpa:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: xhs_rpa
+    ports:
+      - "8080:8080"
+    volumes:
+      - ../data:/app/data
+      - ../config.yaml:/app/config.yaml
+    restart: unless-stopped
+    network_mode: host
